@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nirmal Enterprise — Shuttering Contractors</title>
+  <meta name="description" content="Nirmal Enterprise — Trusted shuttering & formwork contractor in Mumbai & Kalyan" />
+
+  <style>
+    /* ---- Reset & base ---- */
+    :root{--primary:#0f4b67;--accent:#f6a623;--muted:#f3f5f7;--card:#ffffff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,Arial,sans-serif;color:#222}
+    a{color:inherit;text-decoration:none}
+
+    /* ---- Preloader ---- */
+    #preloader{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999}
+    .spinner{width:64px;height:64px;border-radius:50%;border:6px solid rgba(15,75,103,0.12);border-top-color:var(--primary);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ---- Header ---- */
+    header{position:sticky;top:0;background:linear-gradient(180deg,var(--primary),#0b3a53);color:#fff;padding:.8rem 1rem;z-index:999;transition:all .3s}
+    header.shrink{padding:.4rem 1rem;box-shadow:0 6px 18px rgba(2,10,20,0.18)}
+    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:700;letter-spacing:1px}
+    .brand .logo{width:44px;height:44px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800}
+
+    nav{margin-left:auto;display:flex;gap:.6rem;align-items:center}
+    nav a{color:#fff;padding:.45rem .6rem;border-radius:6px;font-weight:600;opacity:.95}
+    .call-btn{background:var(--accent);color:#082; padding:.5rem .7rem;border-radius:8px;font-weight:700}
+
+    /* ---- Hero slider ---- */
+    .hero{max-width:1200px;margin:1rem auto;padding:0 1rem}
+    .slider{position:relative;border-radius:8px;overflow:hidden;background:#eee}
+    .slides{display:flex;transition:transform .6s ease}
+    .slide{min-width:100%;height:420px;display:flex;align-items:flex-end;justify-content:center;background-size:cover;background-position:center}
+    .slide .overlay{width:100%;padding:1.6rem;background:linear-gradient(0deg,rgba(0,0,0,0.45),transparent);color:#fff}
+    .slider .dots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.45);cursor:pointer}
+    .dot.active{background:var(--accent)}
+
+    /* ---- Services + Gallery + CTA ---- */
+    .container{max-width:1200px;margin:1.2rem auto;padding:0 1rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,40,0.06)}
+    h2{font-size:1.1rem;margin-bottom:.6rem;color:var(--primary)}
+    p.small{color:#556;line-height:1.45}
+
+    /* ---- Gallery ---- */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer}
+    /* lightbox */
+    #lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:10000}
+    #lightbox img{max-width:92%;max-height:88%;border-radius:6px}
+
+    /* ---- Contact ---- */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,button{padding:12px;border-radius:8px;border:1px solid #ddd;font-size:1rem}
+    button.primary{background:var(--primary);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700}
+
+    /* ---- Floating WhatsApp & Call ---- */
+    .float-actions{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9999}
+    .fab{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(2,10,20,0.25)}
+    .fab.call{background:var(--accent)}
+    .fab.whatsapp{background:#25D366}
+
+    /* ---- Footer ---- */
+    footer{margin-top:26px;padding:20px 1rem;background:#0b3045;color:#fff}
+    footer .wrap{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+
+    /* ---- Responsive ---- */
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}.contact{grid-template-columns:1fr}}
+    @media (max-width:640px){.brand .text{display:none}.slides{height:360px}.gallery{grid-template-columns:repeat(2,1fr)}header{padding:.6rem}.slide{height:300px}}
+
+  </style>
+</head>
+<body>
+
+  <div id="preloader"><div class="spinner" aria-hidden="true"></div></div>
+
+  <header id="site-header">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">NE</div>
+        <div>
+          <div style="font-size:18px">NIRMAL ENTERPRISE</div>
+          <div class="text" style="font-size:12px;opacity:.9">Shuttering Contractors</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="call-btn" href="tel:+91919167004003">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / SLIDER -->
+  <section class="hero">
+    <div class="slider" aria-label="project slider">
+      <div class="slides" id="slides">
+        <div class="slide" style="background-image:url('images/slide1.jpg')">
+          <div class="overlay">
+            <h1 style="margin-bottom:6px">Construction ki foundation, quality ki pehchaan</h1>
+            <p>Trusted Shuttering & Formwork Contractor — Mumbai & Kalyan</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('images/slide2.jpg')">
+          <div class="overlay">
+            <h1 style="margin-bottom:6px">Reliable Shuttering Solutions</h1>
+            <p>On-Time Delivery, Error-Free Work</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('images/slide3.jpg')">
+          <div class="overlay">
+            <h1 style="margin-bottom:6px">Strong, Safe & Accurate Formwork</h1>
+            <p>High-rise projects and slab, beam & column shuttering</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <main class="container">
+
+    <section id="services" class="grid">
+      <div class="card">
+        <h2>Our Expertise</h2>
+        <p class="small">Speed & Efficiency • Safety Compliance • Cost Effective • Experienced Team</p>
+      </div>
+      <div class="card">
+        <h2>Key Services</h2>
+        <p class="small">Column, Beam & Slab, Wall shuttering. High rise towers. Material rental.</p>
+      </div>
+      <div class="card">
+        <h2>Why Choose Us</h2>
+        <p class="small">On-time completion, trained supervisors, modern formwork methods and quality control.</p>
+      </div>
+    </section>
+
+    <section id="projects" style="margin-top:18px">
+      <h2 style="margin-bottom:10px">Projects & Gallery</h2>
+      <div class="gallery card" id="gallery">
+        <!-- replace these with real images from your site folder -->
+        <img src="images/thumb1.jpg" alt="project 1" data-full="images/photo1.jpg">
+        <img src="images/thumb2.jpg" alt="project 2" data-full="images/photo2.jpg">
+        <img src="images/thumb3.jpg" alt="project 3" data-full="images/photo3.jpg">
+        <img src="images/thumb4.jpg" alt="project 4" data-full="images/photo4.jpg">
+        <img src="images/thumb5.jpg" alt="project 5" data-full="images/photo5.jpg">
+        <img src="images/thumb6.jpg" alt="project 6" data-full="images/photo6.jpg">
+        <img src="images/thumb7.jpg" alt="project 7" data-full="images/photo7.jpg">
+        <img src="images/thumb8.jpg" alt="project 8" data-full="images/photo8.jpg">
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:18px">
+      <div class="card">
+        <h2>About Nirmal Enterprise</h2>
+        <p class="small">Nirmal Enterprise is an experienced shuttering contractor serving Mumbai, Kalyan and nearby areas. We prioritise safety, quality and timely delivery.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h2 style="margin-bottom:10px">Contact Us</h2>
+      <div class="contact">
+        <div class="card">
+          <form id="contact-form" action="mailto:nirmalenterprise@gmail.com" method="post" enctype="text/plain" onsubmit="return submitForm(event)">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="tel" id="phone" placeholder="Phone" required>
+            <textarea id="message" rows="5" placeholder="Message / Project details" required></textarea>
+            <button type="submit" class="primary">Send Message</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Reach Us</h2>
+          <p class="small">Company: Nirmal Enterprise<br>Contractor: Siddharth<br>Phone: <a href="tel:+91919167004003">+91 919167004003</a><br>Email: <a href="mailto:nirmalenterprise@gmail.com">nirmalenterprise@gmail.com</a><br>Address: Ghatkopar, Mumbai</p>
+          <div style="margin-top:10px">
+            <a class="primary" href="#contact" style="display:inline-block">Get Instant Quotation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© <strong>Nirmal Enterprise</strong> — Shuttering Contractors</div>
+      <div>Follow: <a href="https://instagram.com/NirmalEnterprise" target="_blank" style="color:#fff;opacity:.95">@NirmalEnterprise</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-hidden="true"><img src="" alt="full image"><button id="lb-close" style="position:absolute;top:18px;right:22px;background:transparent;border:none;color:#fff;font-size:28px;cursor:pointer">×</button></div>
+
+  <!-- Floating actions -->
+  <div class="float-actions">
+    <a class="fab whatsapp" title="WhatsApp" href="https://wa.me/91919167004003" target="_blank" rel="noopener">WA</a>
+    <a class="fab call" title="Call" href="tel:+91919167004003">📞</a>
+  </div>
+
+  <script>
+    /* ---- Preloader ---- */
+    window.addEventListener('load', ()=>{
+      const pre = document.getElementById('preloader');
+      setTimeout(()=>{pre.style.opacity=0;pre.style.pointerEvents='none';pre.style.transition='opacity .4s';setTimeout(()=>pre.remove(),450)},350);
+    });
+
+    /* ---- Sticky header shrink on scroll ---- */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY>30) header.classList.add('shrink'); else header.classList.remove('shrink');
+    });
+
+    /* ---- Simple auto slider ---- */
+    const slides = document.getElementById('slides');
+    const dots = document.getElementById('dots');
+    const total = slides.children.length;
+    let idx = 0;
+
+    for(let i=0;i<total;i++){
+      const d=document.createElement('div');d.className='dot';d.dataset.i=i;d.addEventListener('click',()=>goTo(i));dots.appendChild(d);
+    }
+    function updateDots(){Array.from(dots.children).forEach((el,i)=>el.classList.toggle('active',i===idx))}
+    function goTo(i){idx=i;slides.style.transform=`translateX(${-100*idx}%)`;updateDots();}
+    function next(){idx=(idx+1)%total;goTo(idx)}
+    updateDots();let sliderInterval = setInterval(next,4500);
+    // pause on hover
+    slides.parentElement.addEventListener('mouseenter',()=>clearInterval(sliderInterval));
+    slides.parentElement.addEventListener('mouseleave',()=>sliderInterval=setInterval(next,4500));
+
+    /* ---- Gallery lightbox ---- */
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lbimg = lightbox.querySelector('img');
+    const lbClose = document.getElementById('lb-close');
+
+    gallery.addEventListener('click', (e)=>{
+      const img = e.target.closest('img'); if(!img) return;
+      const full = img.dataset.full || img.src;
+      lbimg.src = full; lightbox.style.display='flex'; lightbox.setAttribute('aria-hidden','false');
+    });
+    lbClose.addEventListener('click', ()=>{lightbox.style.display='none';lightbox.setAttribute('aria-hidden','true')});
+    lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) {lightbox.style.display='none';lightbox.setAttribute('aria-hidden','true')} });
+
+    /* ---- Contact form basic handler (no server) ---- */
+    function submitForm(e){
+      // basic client-side validation
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const message=document.getElementById('message').value.trim();
+      if(!name||!email||!phone||!message){alert('Please fill all fields');return false}
+      alert('Thanks! Your message will open in your mail client. If nothing happens, contact us at nirmalenterprise@gmail.com');
+      return true; // lets mailto open
+    }
+
+    /* ---- Accessibility: keyboard close lightbox ---- */
+    document.addEventListener('keydown', (e)=>{if(e.key==='Escape' && lightbox.style.display==='flex'){lightbox.style.display='none'}});
+
+  </script>
+
+</body>
+</html>
